@@ -84,6 +84,16 @@ Build the demo system simply by:
 make -j`nproc`
 ```
 
+This generates the guestlib and API server codes in `ava/cava/demo_nw` and
+builds their binary files to `build/install/demo_nw`. The demo manager is
+compiled and installed into `build/install/bin`.
+
+```shell
+ls install/demo_nw/bin
+ls install/demo_nw/lib
+ls install/bin
+```
+
 AvA's base repository includes a tiny standalone demo program.
 
 ```shell
