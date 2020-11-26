@@ -73,12 +73,33 @@ In the `build` directory, run:
 ccmake .
 ```
 
-Turn on `AVA_GEN_DEMO_SPEC` and `AVA_MANAGER_DEMO` and press `c` to
-reconfigure the build. Then build the demo system simply by:
+Then turn on `AVA_GEN_DEMO_SPEC` and `AVA_MANAGER_DEMO` and press `c` to
+reconfigure the build.
+
+## Build and Run
+
+Build the demo system simply by:
 
 ```shell
 make -j`nproc`
 ```
 
-TODO:
-build test program; run worker; run test program.
+AvA's base repository includes a tiny standalone demo program.
+
+```shell
+TODO: steps to build the test program.
+```
+
+```shell
+TODO: steps to run worker (demo manager) and run test program.
+```
+
+The demo spec implements and annotates an `int ava_test_api(int x)` API which
+returns `x+1` to the caller. In most cases, the API is defined in a separate
+shared library and the library is linked to the generated API server. But for
+the sake of simplicity, `ava_test_api` is just defined in the spec.
+
+The demo program simply calls an `int ava_test_api(int)` API which is forwarded
+to the API server. The API server prints a message `RECEIVED AVA_TEST_API(9999)`
+and sends a response to the demo program. The demo program then prints a message
+`RECEIVED AVA_TEST_API = 10000`.
