@@ -39,11 +39,46 @@ The above commands initialize a cmake build directory with all flags turned
 `OFF`. AvA supports a handful of accelerators and APIs, and the merge of the
 old codes into the new build system (v2.0) is still ongoing.
 
-| API framework | Status |
-| ------------- | ------ |
-| CUDA          |        |
+| API framework    | Status |
+| ---------------- | ------ |
+| AmorphOS FPGA    | UNTESTED |
+| CUDA driver 10   | UNTESTED |
+| CUDA runtime 10  | UNTESTED |
+| Demo             | NO |
+| GTI              | NO |
+| HIP              | NO |
+| NCSDK v2         | UNTESTED |
+| ONNXruntime CUDA | UNTESTED |
+| OpenCL           | NO |
+| QuickAssist      | NO |
+| TensorFlow CUDA  | UNTESTED |
+| TensorFlow C     | NO |
+| Test             | NO |
+
+| AvA manager | Status |
+| ----------- | ------ |
+| Demo        | NO |
+| Galvanic    | UNTESTED |
+| Katana      | UNTESTED |
+| Nvidia GPU  | NO |
 
 This tutorial shows how to configure and build the minimal AvA demo API
 remoting system. To build and use other supported virtualized APIs, please
 reference respective documentations. To virtualize a new API with AvA, please
 reference the [virtualize_new_api](virtualize_new_api.md) tutorial.
+
+In the `build` directory, run:
+
+```shell
+ccmake .
+```
+
+Turn on `AVA_GEN_DEMO_SPEC` and `AVA_MANAGER_DEMO` and press `c` to
+reconfigure the build. Then build the demo system simply by:
+
+```shell
+make -j`nproc`
+```
+
+TODO:
+build test program; run worker; run test program.
